@@ -1,0 +1,354 @@
+rules_version = '2';
+
+// No hay servidor propio: la app escribe con transacciones y estas reglas, que
+// evalúa Google, deciden qué cambios valen. Lo que no aparece está denegado.
+//
+// Las escrituras de una transacción se comprueban juntas. `get` ve el estado
+// anterior y `getAfter` el que quedaría: así cada documento exige que los demás
+// cambien a la vez y de forma coherente.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    function spacePath(id) { return /databases/$(database)/documents/spaces/$(id); }
+    function userPath(id) { return /databases/$(database)/documents/users/$(id); }
+    function invitePath(code) { return /databases/$(database)/documents/invites/$(code); }
+
+    function isMember(spaceId) {
+      return signedIn() && uid() in get(spacePath(spaceId)).data.memberUids;
+    }
+
+    function validId(id) { return id.matches('^[A-Za-z0-9_-]{12,40}$'); }
+
+    // Los topes son más anchos que los de la app: aquí un emoji compuesto cuenta varias veces.
+    function validMember(member, seat) {
+      return member.keys().hasOnly(['seat', 'name', 'avatar'])
+        && member.seat == seat
+        && member.name is string && member.name.size() >= 1 && member.name.size() <= 36
+        && member.avatar in ['nigiri', 'maki', 'ebi', 'tamago', 'onigiri', 'ikura', 'temaki', 'tako'];
+    }
+
+    function validRestaurant(value) {
+      return value == null || (value is string && value.size() >= 1 && value.size() <= 96);
+    }
+
+    // ---------- Personas ----------
+
+    match /users/{userId} {
+      allow get: if signedIn() && uid() == userId;
+
+      function pointsToMySpace() {
+        return signedIn() && uid() == userId
+          && request.resource.data.keys().hasOnly(['spaceId', 'createdAt'])
+          && request.resource.data.spaceId is string
+          && request.resource.data.createdAt == request.time
+          && uid() in getAfter(spacePath(request.resource.data.spaceId)).data.memberUids;
+      }
+
+      allow create: if pointsToMySpace();
+      // Solo se cambia de espacio dejando borrado el anterior, que tenía que estar vacío.
+      allow update: if pointsToMySpace()
+        && request.resource.data.spaceId != resource.data.spaceId
+        && !existsAfter(spacePath(resource.data.spaceId));
+    }
+
+    // ---------- Invitaciones ----------
+
+    // Saberse el código es la llave. No se pueden listar, y hay 30^8 posibles.
+    match /invites/{code} {
+      allow get: if signedIn();
+
+      allow create: if signedIn()
+        && code.matches('^[2-9A-HJKMNP-TV-Z]{8}$')
+        && request.resource.data.keys().hasOnly(['spaceId', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && getAfter(spacePath(request.resource.data.spaceId)).data.memberUids == [uid()]
+        && getAfter(spacePath(request.resource.data.spaceId)).data.invite.code == code;
+
+      // La borra quien la creó, al cambiarla o irse, o quien entra con ella al gastarla.
+      allow delete: if signedIn()
+        && (get(spacePath(resource.data.spaceId)).data.memberUids == [uid()]
+          || uid() in getAfter(spacePath(resource.data.spaceId)).data.memberUids);
+    }
+
+    // ---------- Espacios ----------
+
+    match /spaces/{spaceId} {
+      // `get` y no `list`: nadie puede enumerar espacios.
+      allow get: if signedIn() && uid() in resource.data.memberUids;
+
+      function competitionAfter(id) {
+        return getAfter(/databases/$(database)/documents/spaces/$(spaceId)/competitions/$(id)).data;
+      }
+
+      function freshInvite(invite) {
+        return invite.keys().hasOnly(['code', 'createdAt'])
+          && invite.createdAt == request.time
+          && !exists(invitePath(invite.code))
+          && getAfter(invitePath(invite.code)).data.spaceId == spaceId;
+      }
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['memberUids', 'members', 'activeCompetitionId', 'lastFinishedId', 'invite', 'createdAt'])
+        && request.resource.data.memberUids == [uid()]
+        && request.resource.data.members.keys().hasOnly([uid()])
+        && validMember(request.resource.data.members[uid()], 'a')
+        && request.resource.data.activeCompetitionId == null
+        && request.resource.data.lastFinishedId == null
+        && request.resource.data.createdAt == request.time
+        && freshInvite(request.resource.data.invite)
+        && !exists(userPath(uid()))
+        && getAfter(userPath(uid())).data.spaceId == spaceId;
+
+      // Entra la segunda persona. Como no puede leer el espacio, demuestra que
+      // conoce el código borrando `invites/{código}` en el mismo acto.
+      function joins() {
+        return changed().hasOnly(['memberUids', 'members', 'invite'])
+          && resource.data.memberUids.size() == 1
+          && !(uid() in resource.data.memberUids)
+          && request.resource.data.memberUids == resource.data.memberUids.concat([uid()])
+          && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([uid()])
+          && validMember(request.resource.data.members[uid()], 'b')
+          && request.resource.data.invite == null
+          && request.time < resource.data.invite.createdAt + duration.value(48, 'h')
+          && exists(invitePath(resource.data.invite.code))
+          && !existsAfter(invitePath(resource.data.invite.code))
+          && getAfter(userPath(uid())).data.spaceId == spaceId;
+      }
+
+      function renewsInvite() {
+        return changed().hasOnly(['invite'])
+          && resource.data.memberUids == [uid()]
+          && !existsAfter(invitePath(resource.data.invite.code))
+          && freshInvite(request.resource.data.invite);
+      }
+
+      function editsOwnProfile() {
+        return changed().hasOnly(['members'])
+          && uid() in resource.data.memberUids
+          && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([uid()])
+          && validMember(request.resource.data.members[uid()], resource.data.members[uid()].seat);
+      }
+
+      function opensDuel() {
+        return changed().hasOnly(['activeCompetitionId'])
+          && uid() in resource.data.memberUids
+          && resource.data.memberUids.size() == 2
+          && resource.data.activeCompetitionId == null
+          && request.resource.data.activeCompetitionId is string
+          && competitionAfter(request.resource.data.activeCompetitionId).status == 'active';
+      }
+
+      function closesDuel() {
+        return changed().hasOnly(['activeCompetitionId', 'lastFinishedId'])
+          && uid() in resource.data.memberUids
+          && resource.data.activeCompetitionId is string
+          && request.resource.data.activeCompetitionId == null
+          && keepsLastFinished(competitionAfter(resource.data.activeCompetitionId).status, resource.data.activeCompetitionId, resource.data.lastFinishedId);
+      }
+
+      // Un duelo descartado no sustituye al último terminado, salvo que fuera él mismo reabierto.
+      function keepsLastFinished(status, id, last) {
+        return (status == 'finished' && request.resource.data.lastFinishedId == id)
+          || (status == 'discarded' && request.resource.data.lastFinishedId == (last == id ? null : last));
+      }
+
+      allow update: if signedIn()
+        && (opensDuel() || closesDuel() || editsOwnProfile() || joins() || renewsInvite());
+
+      // Solo se borra un espacio de una persona, que nunca ha tenido duelos, al irse a otro.
+      allow delete: if signedIn()
+        && resource.data.memberUids == [uid()]
+        && !existsAfter(invitePath(resource.data.invite.code))
+        && getAfter(userPath(uid())).data.spaceId != spaceId;
+
+      // ---------- Duelos ----------
+
+      match /competitions/{competitionId} {
+        allow read: if isMember(spaceId);
+
+        function opPath(id) {
+          return /databases/$(database)/documents/spaces/$(spaceId)/competitions/$(competitionId)/ops/$(id);
+        }
+
+        allow create: if isMember(spaceId)
+          && validId(competitionId)
+          && get(spacePath(spaceId)).data.activeCompetitionId == null
+          && getAfter(spacePath(spaceId)).data.activeCompetitionId == competitionId
+          && validRestaurant(request.resource.data.restaurant)
+          && request.resource.data == {
+            'memberUids': get(spacePath(spaceId)).data.memberUids,
+            'status': 'active',
+            'restaurant': request.resource.data.restaurant,
+            'counts': { 'a': 0, 'b': 0 },
+            'rev': 0,
+            'opCount': 0,
+            'batch': null,
+            'recentOpIds': [],
+            'result': null,
+            'startedAt': request.time,
+            'startedBy': uid(),
+            'finishedAt': null,
+            'finishedBy': null,
+            'closedAt': null,
+            'lastBy': null
+          };
+
+        // Entra un lote de operaciones. El marcador nuevo tiene que ser el que deja la
+        // última, y cada operación parte del marcador que dejó la anterior (ver `ops`).
+        function counts() {
+          return changed().hasOnly(['counts', 'rev', 'opCount', 'batch', 'recentOpIds', 'lastBy'])
+            && resource.data.status == 'active'
+            && request.resource.data.rev == resource.data.rev + 1
+            && request.resource.data.lastBy == uid()
+            && request.resource.data.batch == { 'seq': resource.data.opCount, 'counts': resource.data.counts, 'at': request.time }
+            && listsNewOps(request.resource.data.opCount - resource.data.opCount, resource.data.recentOpIds, request.resource.data.recentOpIds)
+            && endsWith(getAfter(opPath(request.resource.data.recentOpIds[request.resource.data.recentOpIds.size() - 1])).data);
+        }
+
+        // Los nuevos van al final y los anteriores siguen igual; se guardan los 80 últimos.
+        function listsNewOps(added, old, new) {
+          return added >= 1 && added <= 8
+            && new.size() == (old.size() + added > 80 ? 80 : old.size() + added)
+            && (old.size() == 0 || new[0:new.size() - added] == old[old.size() + added - new.size():old.size()]);
+        }
+
+        function endsWith(last) {
+          return last.seq == request.resource.data.opCount
+            && last.after == request.resource.data.counts
+            && last.at == request.time;
+        }
+
+        function finishes() {
+          let a = resource.data.counts.a;
+          let b = resource.data.counts.b;
+          return changed().hasOnly(['status', 'result', 'finishedAt', 'finishedBy', 'rev'])
+            && resource.data.status == 'active'
+            && request.resource.data.rev == resource.data.rev + 1
+            && request.resource.data.finishedBy == uid()
+            && (request.resource.data.finishedAt == request.time
+              || (resource.data.closedAt != null && request.resource.data.finishedAt == resource.data.closedAt))
+            && ((a == 0 && b == 0 && request.resource.data.status == 'discarded' && request.resource.data.result == null)
+              || (a + b > 0 && request.resource.data.status == 'finished' && request.resource.data.result == {
+                  'winner': a == b ? 'tie' : (a > b ? 'a' : 'b'),
+                  'diff': a > b ? a - b : b - a
+                }))
+            && getAfter(spacePath(spaceId)).data.activeCompetitionId == null;
+        }
+
+        // Solo el último terminado, y si no hay otro en marcha.
+        function reopens() {
+          return changed().hasOnly(['status', 'result', 'finishedAt', 'finishedBy', 'closedAt', 'rev'])
+            && resource.data.status == 'finished'
+            && request.resource.data.status == 'active'
+            && request.resource.data.rev == resource.data.rev + 1
+            && request.resource.data.result == null
+            && request.resource.data.finishedAt == null
+            && request.resource.data.finishedBy == null
+            && request.resource.data.closedAt == resource.data.finishedAt
+            && get(spacePath(spaceId)).data.lastFinishedId == competitionId
+            && get(spacePath(spaceId)).data.activeCompetitionId == null
+            && getAfter(spacePath(spaceId)).data.activeCompetitionId == competitionId;
+        }
+
+        function namesRestaurant() {
+          return changed().hasOnly(['restaurant']) && validRestaurant(request.resource.data.restaurant);
+        }
+
+        allow update: if signedIn() && uid() in resource.data.memberUids && (counts() || finishes() || reopens() || namesRestaurant());
+
+        // ---------- Operaciones: no se reescriben ni se borran ----------
+
+        // Firestore permite 20 consultas (`get`, `getAfter`…) por transacción, así que
+        // aquí se gastan las justas: dos por pieza y cuatro por deshacer.
+        match /ops/{opId} {
+          allow read: if isMember(spaceId);
+
+          function op() { return request.resource.data; }
+
+          function shape() {
+            return op().keys().hasOnly(['type', 'seat', 'targetId', 'by', 'delta', 'status', 'reason', 'undoneBy', 'after', 'seq', 'clientAt', 'at'])
+              && op().by == uid()
+              && op().at == request.time
+              && op().clientAt is number && op().clientAt >= 0 && op().clientAt <= 8640000000000000
+              && op().seq is int
+              && op().after.keys().hasOnly(['a', 'b'])
+              && op().after.a is int && op().after.a >= 0 && op().after.a <= 999
+              && op().after.b is int && op().after.b >= 0 && op().after.b <= 999;
+          }
+
+          // El duelo se ha actualizado en esta misma transacción y reserva este sitio.
+          function inBatch(duel) {
+            return uid() in duel.memberUids
+              && duel.status == 'active'
+              && duel.batch.at == request.time
+              && op().seq > duel.batch.seq && op().seq <= duel.opCount
+              && isAt(duel.recentOpIds, duel.recentOpIds.size() - 1 - (duel.opCount - op().seq), op().seq == duel.batch.seq + 1, duel.batch.counts);
+          }
+
+          function isAt(ids, index, first, start) {
+            return ids[index] == opId
+              && (first ? follows(start) : continues(getAfter(opPath(ids[index - 1])).data));
+          }
+
+          // El número obliga a que la anterior sea otra operación de este mismo lote:
+          // las ya guardadas llevan números menores.
+          function continues(previous) {
+            return previous.seq == op().seq - 1 && follows(previous.after);
+          }
+
+          function follows(start) {
+            return op().after.a == start.a + (op().seat == 'a' ? op().delta : 0)
+              && op().after.b == start.b + (op().seat == 'b' ? op().delta : 0);
+          }
+
+          function applied() {
+            return op().status == 'applied' && op().reason == null && op().seat in ['a', 'b']
+              && ((op().type == 'inc' && op().delta == 1 && op().targetId == null)
+                || (op().type == 'dec' && op().delta == -1 && op().targetId == null)
+                || (op().type == 'undo' && op().undoneBy == null && undoes(getAfter(opPath(op().targetId)).data)));
+          }
+
+          function undoes(target) {
+            return target.by == uid()
+              && target.status == 'applied'
+              && target.type != 'undo'
+              && target.undoneBy == opId
+              && op().seat == target.seat
+              && op().delta == -1 * target.delta;
+          }
+
+          function rejected() {
+            return op().status == 'rejected'
+              && op().delta == 0
+              && op().undoneBy == null
+              && op().type in ['inc', 'dec', 'undo']
+              && op().seat in ['a', 'b', null]
+              && (op().targetId == null || validId(op().targetId))
+              && op().reason in ['below-zero', 'nothing-to-undo', 'not-yours', 'over-limit'];
+          }
+
+          function isUndoneBy(undo) {
+            return undo.type == 'undo' && undo.status == 'applied' && undo.targetId == opId && undo.by == uid()
+              && undo.at == request.time;
+          }
+
+          allow create: if signedIn()
+            && validId(opId)
+            && shape()
+            && inBatch(getAfter(/databases/$(database)/documents/spaces/$(spaceId)/competitions/$(competitionId)).data)
+            && (applied() || rejected())
+            && (op().undoneBy == null || isUndoneBy(getAfter(opPath(op().undoneBy)).data));
+
+          // El único cambio posible: que una operación nueva, de quien hizo esta, la anule.
+          allow update: if signedIn()
+            && changed().hasOnly(['undoneBy'])
+            && resource.data.undoneBy == null
+            && isUndoneBy(getAfter(opPath(op().undoneBy)).data);
+        }
+      }
+    }
+  }
+}

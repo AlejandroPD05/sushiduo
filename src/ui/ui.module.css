@@ -1,0 +1,329 @@
+.button {
+  --bg: var(--tamago);
+  --fg: var(--berenjena);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 2px solid var(--berenjena);
+  border-radius: var(--r-m);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--fast) var(--ease-out),
+    scale var(--fast) var(--ease-out);
+}
+.button:active:not(:disabled) {
+  scale: 0.97;
+}
+.button:disabled {
+  cursor: not-allowed;
+  background: color-mix(in oklab, var(--bg) 45%, var(--ground));
+  border-color: color-mix(in oklab, var(--berenjena) 45%, var(--ground));
+}
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+.wide {
+  width: 100%;
+}
+.quiet {
+  --bg: transparent;
+  --fg: var(--text);
+  border-color: currentColor;
+}
+.ink {
+  --bg: var(--berenjena);
+  --fg: var(--papel);
+}
+.text {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.text:disabled {
+  background: none;
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    --bg: var(--tamago-deep);
+  }
+  .quiet:hover:not(:disabled) {
+    --bg: var(--ground-up);
+  }
+  .ink:hover:not(:disabled) {
+    --bg: var(--berenjena-soft);
+  }
+  .text:hover:not(:disabled) {
+    background: none;
+    text-decoration-thickness: 3px;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+.label {
+  font-size: var(--t-s);
+  font-weight: 700;
+}
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--berenjena);
+  border-radius: var(--r-m);
+  background: var(--papel);
+  color: var(--berenjena);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.input::placeholder {
+  color: #7d5a7c;
+  opacity: 1;
+}
+.input:focus-visible {
+  outline: 3px solid var(--tamago);
+  outline-offset: 1px;
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.hint {
+  color: var(--text-soft);
+  font-size: var(--t-s);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--t-s);
+  font-weight: 700;
+}
+
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.avatars legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: var(--t-s);
+  font-weight: 700;
+}
+.avatarOption {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.avatarOption svg {
+  width: 100%;
+  height: 100%;
+  transition: scale var(--base) var(--ease-out);
+}
+.avatarOption input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.avatarOption:has(:checked) {
+  background: var(--text);
+}
+.avatarOption:has(:checked) svg {
+  scale: 0.86;
+}
+.avatarOption:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px - var(--safe-t) - var(--safe-b));
+  padding: 0;
+  overflow: auto;
+  border: 2.5px solid var(--berenjena);
+  border-radius: var(--r-l);
+  background: var(--papel);
+  color: var(--berenjena);
+}
+.dialog::backdrop {
+  background: rgb(36 16 41 / 0.66);
+}
+.dialog[open] {
+  animation: rise var(--base) var(--ease-out);
+}
+@media (max-width: 560px) {
+  .dialog {
+    margin: auto auto calc(16px + var(--safe-b));
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.dialogBody {
+  display: grid;
+  gap: 14px;
+  /* Aquí y no en .dialog: tocar el margen no es tocar fuera. */
+  padding: 26px 22px 22px;
+}
+.dialogBody h2 {
+  font-size: var(--t-l);
+}
+.dialogActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.toasts {
+  position: fixed;
+  inset: calc(12px + var(--safe-t)) 12px auto;
+  z-index: 40;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  padding: 10px 16px;
+  border: 2px solid var(--papel);
+  border-radius: var(--r-m);
+  background: var(--berenjena);
+  color: var(--papel);
+  font-size: var(--t-s);
+  font-weight: 700;
+  pointer-events: auto;
+  animation: drop var(--base) var(--ease-out);
+}
+.toast button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--tamago);
+  color: var(--berenjena);
+  font-weight: 900;
+}
+.toast .toastClose {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  margin-right: -8px;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.dot[data-on='true'] {
+  background: currentColor;
+}
+.dot[data-busy='true'] {
+  animation: pulse 900ms ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  cursor: pointer;
+}
+.switch span {
+  display: grid;
+}
+.switch small {
+  color: var(--text-soft);
+  font-size: var(--t-xs);
+}
+.switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 54px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid var(--text);
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--fast);
+}
+.switch input::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: translate var(--base) var(--ease-out);
+}
+.switch input:checked {
+  background: var(--tamago);
+  border-color: var(--berenjena);
+}
+.switch input:checked::after {
+  background: var(--berenjena);
+  translate: 22px 0;
+}
+.switch input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

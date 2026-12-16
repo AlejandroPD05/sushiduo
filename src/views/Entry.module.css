@@ -1,0 +1,110 @@
+.entry {
+  display: grid;
+  grid-template-rows: auto minmax(190px, 34dvh) auto;
+  min-height: 100dvh;
+  padding: calc(26px + var(--safe-t)) calc(20px + var(--safe-r)) calc(26px + var(--safe-b)) calc(20px + var(--safe-l));
+}
+.intro {
+  display: grid;
+  gap: 10px;
+}
+.intro h1 {
+  max-width: 14ch;
+  font-size: clamp(2rem, 8.6vw, 3.75rem);
+}
+.intro p:last-child {
+  max-width: 44ch;
+}
+.wordmark {
+  font: 400 1.125rem/1 var(--display);
+}
+.box {
+  margin: 0 -20px;
+}
+.panel {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+.panel h1 {
+  font-size: clamp(1.75rem, 7.4vw, 2.5rem);
+}
+.panel h2 {
+  font-size: var(--t-l);
+}
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+}
+
+.single {
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  padding: calc(28px + var(--safe-t)) calc(20px + var(--safe-r)) calc(28px + var(--safe-b)) calc(20px + var(--safe-l));
+}
+
+.seats {
+  display: flex;
+  gap: 12px;
+}
+.empty {
+  width: 76px;
+  height: 76px;
+  border: 3px dashed currentColor;
+  border-radius: 22px;
+}
+
+.invite {
+  display: grid;
+  gap: 14px;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 2.5px solid var(--berenjena);
+  border-radius: var(--r-m);
+  background: var(--papel);
+  color: var(--berenjena);
+  font-size: var(--t-s);
+}
+.qr svg {
+  width: 100%;
+  height: auto;
+}
+.code {
+  margin-bottom: 4px;
+  font: 400 clamp(1.25rem, 6vw, 1.625rem) / 1.2 var(--display);
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
+  .entry {
+    grid-template: 'intro panel' auto 'box panel' minmax(0, 1fr) / minmax(0, 1.3fr) minmax(320px, 1fr);
+    gap: 12px 48px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 56px 56px 40px;
+  }
+  .intro {
+    grid-area: intro;
+  }
+  .box {
+    grid-area: box;
+    min-height: 240px;
+    margin: 0 0 0 -30px;
+  }
+  .panel {
+    align-content: center;
+  }
+  .entry .panel {
+    grid-area: panel;
+  }
+}

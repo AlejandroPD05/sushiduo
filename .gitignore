@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-e2e
+.env
+.env.local
+.firebase
+.firebaserc
+*.log
+test-results
+playwright-report
+.impeccable
+PRODUCT.md
+# Lo regenera art/build_sushi.py.
+art/*.blend
+art/*.blend1
+art/out
+art/bake

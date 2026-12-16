@@ -1,0 +1,16 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "competitions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "finishedAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "competitions", "fieldPath": "recentOpIds", "indexes": [] },
+    { "collectionGroup": "ops", "fieldPath": "after", "indexes": [] }
+  ]
+}

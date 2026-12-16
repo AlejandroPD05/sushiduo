@@ -1,0 +1,30 @@
+.frame {
+  position: relative;
+  min-height: 0;
+  /* La sombra del fotograma se funde con el fondo en vez de cortarse en el borde. */
+  mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 95%, transparent);
+  mask-composite: intersect;
+  touch-action: pan-y;
+}
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.still {
+  object-fit: contain;
+  transition: opacity 260ms linear;
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 260ms linear;
+}
+.frame[data-live='true'] .canvas {
+  opacity: 1;
+}
+.frame[data-live='true'] .still {
+  opacity: 0;
+  transition-delay: 160ms;
+}
