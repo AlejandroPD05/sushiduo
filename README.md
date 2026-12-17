@@ -132,6 +132,10 @@ tests/       unit, backend, e2e.
 
 Está modelada con `art/build_sushi.py` (Blender 5.2), sin modelos descargados. Primero se ve un fotograma ligero; la escena se descarga después y lo sustituye. Si el dispositivo no puede, o si se apaga en Nosotros, se queda el fotograma.
 
+La portada es siempre de noche y, la primera vez de cada sesión, abre con una entrada de unos 2,8 s (`src/views/useEntry.ts`): la caja sale de la penumbra hacia la luz de una lámpara, la funda se desliza, las piezas saltan con física sencilla (`src/three/motion.ts`) y el titular se destapa palabra a palabra. Todo va en una sola línea de tiempo de GSAP. Mientras la escena se prepara, la pantalla está quieta; si tarda más de 1,1 s, la entrada sigue con el fotograma. Tocar, teclear o pulsar «Saltar» la termina. Con movimiento reducido no hay entrada. `public/boot.js` decide antes del primer fotograma si la visita empieza de noche (la política de contenido no permite scripts en línea).
+
+Para renderizar solo algunos planos: `-- --only entry,peek`. `node scripts/stills.mjs entry` convierte solo esos.
+
 ```powershell
 & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --python art/build_sushi.py -- --samples 200
 ```

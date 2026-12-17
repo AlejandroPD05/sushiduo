@@ -31,6 +31,8 @@ export const SHOTS = {
   open: { position: [0, -8.6, 10.2], target: [0, -0.4, 0.1], fov: 25, drawer: 0, sleeve: -10 },
   closed: { position: [0, -7.4, 11.4], target: [0, -0.05, 0.6], fov: 31, drawer: 0, sleeve: 0 },
   peek: { position: [0, -8.2, 12.4], target: [0, -0.05, 0.4], fov: 34, drawer: 1.5, sleeve: -1.9 },
+  /** Portada: la caja abierta lo justo para ver casi todas las piezas sin perder la etiqueta. */
+  entry: { position: [-0.35, -8.6, 12.6], target: [-0.35, -0.1, 0.4], fov: 37, drawer: 2, sleeve: -2.9 },
 } as const satisfies Record<string, Shot>
 
 export type ShotName = keyof typeof SHOTS

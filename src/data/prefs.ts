@@ -27,7 +27,7 @@ function applyTheme() {
   const { theme } = prefs.get()
   const resolved = theme === 'auto' ? (dark.matches ? 'dark' : 'light') : theme
   document.documentElement.dataset.theme = resolved
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#241029' : '#FFC6C1')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' || document.documentElement.hasAttribute('data-night') ? '#241029' : '#FFC6C1')
 }
 dark.addEventListener('change', applyTheme)
 applyTheme()

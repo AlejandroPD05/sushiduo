@@ -58,7 +58,9 @@
   --nav: 64px;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+/* La portada es de noche siempre: la caja sale de la oscuridad. */
+:root[data-night] {
   --ground: var(--noche);
   --ground-up: var(--noche-up);
   --text: #ffe7e2;

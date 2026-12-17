@@ -10,7 +10,8 @@ const layer = (id) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
 const [across, down] = await Promise.all([layer('x'), layer('y')])
 
 await mkdir('public/stills', { recursive: true })
-for (const shot of ['open', 'closed', 'peek']) {
+const asked = process.argv.slice(2)
+for (const shot of asked.length ? asked : ['open', 'closed', 'peek', 'entry']) {
   const { size } = await sharp(`art/out/${shot}.png`)
     .composite([across, down].map((input) => ({ input, blend: 'dest-in' })))
     .webp({ quality: 82, alphaQuality: 90 }).toFile(`public/stills/${shot}.webp`)

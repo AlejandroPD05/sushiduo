@@ -1,6 +1,6 @@
 """Modela, exporta y renderiza el bento de sushiDuo.
 
-  blender --background --python art/build_sushi.py -- [--no-render] [--samples N]
+  blender --background --python art/build_sushi.py -- [--no-render] [--samples N] [--only entry,peek]
 
 Toda la geometría y las texturas salen de este archivo (semilla fija): no hay
 modelos ni imágenes de terceros. Produce:
@@ -814,7 +814,13 @@ def shoot(name, res, pos, target, fov, drawer_x, sleeve_x, sleeve_visible=True):
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "sushiduo.blend"), compress=True)
 if "--no-render" not in ARGS:
     # Los mismos planos que SHOTS en src/three/layout.ts.
-    shoot("open", (1200, 750), (0, -8.6, 10.2), (0, -0.4, 0.1), 25, 0, -10)
-    shoot("closed", (1200, 750), (0, -7.4, 11.4), (0, -0.05, 0.6), 31, 0, 0)
-    shoot("peek", (1200, 750), (0, -8.2, 12.4), (0, -0.05, 0.4), 34, 1.5, -1.9)
+    SHOTS = {
+        "open": ((0, -8.6, 10.2), (0, -0.4, 0.1), 25, 0, -10),
+        "closed": ((0, -7.4, 11.4), (0, -0.05, 0.6), 31, 0, 0),
+        "peek": ((0, -8.2, 12.4), (0, -0.05, 0.4), 34, 1.5, -1.9),
+        "entry": ((-0.35, -8.6, 12.6), (-0.35, -0.1, 0.4), 37, 2, -2.9),
+    }
+    ONLY = ARGS[ARGS.index("--only") + 1].split(",") if "--only" in ARGS else list(SHOTS)
+    for name in ONLY:
+        shoot(name, (1200, 750), *SHOTS[name])
 print("DONE")

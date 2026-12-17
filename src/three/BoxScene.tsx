@@ -4,6 +4,7 @@ import { prefs } from '../data/prefs'
 import { useStore } from '../lib/store'
 import css from './BoxScene.module.css'
 import type { ShotName } from './layout'
+import { canRun3D } from './preload'
 import type { SushiStage } from './SushiStage'
 
 export type Side = 'up' | 'down' | 'left' | 'right'
@@ -19,16 +20,6 @@ interface Props {
   label: LabelArt
   className?: string
   ref?: Ref<BoxHandle>
-}
-
-/** Dispositivos donde la escena no compensa: se quedan con el fotograma. */
-function canRun3D(): boolean {
-  const { deviceMemory, connection } = navigator as Navigator & {
-    deviceMemory?: number
-    connection?: { saveData?: boolean }
-  }
-  if (connection?.saveData || (deviceMemory !== undefined && deviceMemory < 2)) return false
-  return typeof WebGL2RenderingContext !== 'undefined'
 }
 
 /**
@@ -75,9 +66,8 @@ export function BoxScene({ shot, label, className, ref }: Props) {
         const [{ SushiStage }] = await Promise.all([import('./SushiStage'), document.fonts.ready])
         if (cancelled) return
         instance = new SushiStage(canvas.current!, { shot: latest.current.shot, reducedMotion, onLost: giveUp })
-        await instance.load()
+        await instance.load(latest.current.label)
         if (cancelled || !instance) return
-        instance.setLabel(latest.current.label)
         instance.goTo(latest.current.shot)
         resizer = new ResizeObserver(() => instance?.resize())
         resizer.observe(box)

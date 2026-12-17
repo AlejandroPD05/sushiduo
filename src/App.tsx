@@ -4,13 +4,24 @@ import app from './app.module.css'
 import { accepting, pendingInvite, setPendingInvite } from './data/invite'
 import { session, startSession } from './data/session'
 import { missingConfig } from './firebase/app'
+import { isNight, leaveNight, rememberAccount } from './lib/night'
+import { preloadScene } from './three/preload'
 import { useStore } from './lib/store'
 import { Toasts, notify } from './ui/toast'
 import { Shell } from './Shell'
 import { Button } from './ui/controls'
 import { Loading, Problem } from './views/States'
 
-const Welcome = lazy(() => import('./views/Welcome').then((m) => ({ default: m.Welcome })))
+const loadWelcome = () => import('./views/Welcome')
+const Welcome = lazy(() => loadWelcome().then((m) => ({ default: m.Welcome })))
+
+// Sin cuenta abierta en este teléfono, lo siguiente será la portada: se adelanta su descarga.
+if (isNight()) {
+  void loadWelcome()
+  preloadScene()
+}
+/** El primer «cargando» de la página puede ser de noche; los siguientes (tras entrar) ya no. */
+let firstLoad = true
 const Onboarding = lazy(() => import('./views/Onboarding').then((m) => ({ default: m.Onboarding })))
 const Waiting = lazy(() => import('./views/Waiting').then((m) => ({ default: m.Waiting })))
 
@@ -31,6 +42,14 @@ function Gate() {
   const [path, navigate] = useLocation()
 
   useEffect(startSession, [])
+
+  useEffect(() => {
+    if (state.status === 'loading') return
+    firstLoad = false
+    if (state.status === 'signed-out') return rememberAccount(false)
+    rememberAccount(true)
+    leaveNight()
+  }, [state.status])
 
   useEffect(() => {
     const code = INVITE_PATH.exec(path)?.[1]
@@ -65,12 +84,16 @@ function Gate() {
 
 /** Si tarda, se explica por qué en lugar de seguir latiendo en silencio. */
 function Splash() {
+  const [night] = useState(() => firstLoad && isNight())
   const [slow, setSlow] = useState(false)
   useEffect(() => {
     const timer = window.setTimeout(() => setSlow(true), 7000)
     return () => window.clearTimeout(timer)
   }, [])
-  return <Loading full label={slow ? 'La conexión va lenta. Seguimos intentándolo.' : 'Abriendo sushiDuo'} />
+  const label = slow ? 'La conexión va lenta. Seguimos intentándolo.' : 'Abriendo sushiDuo'
+  // De noche, la espera es el primer instante de la portada: oscuridad, sin logotipo que luego desaparezca.
+  if (night) return <div className={app.center} role="status">{slow ? <p>{label}</p> : <span className="sr-only">{label}</span>}</div>
+  return <Loading full label={label} />
 }
 
 function MissingConfig() {

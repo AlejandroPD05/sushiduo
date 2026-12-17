@@ -19,7 +19,90 @@
   font: 400 1.125rem/1 var(--display);
 }
 .box {
+  position: relative;
   margin: 0 -20px;
+  touch-action: pan-y;
+}
+/* Mientras manda el fotograma, la luz de la lámpara la pone el CSS; con la escena, la pinta el 3D. */
+.box::before {
+  position: absolute;
+  inset: -18% 0 -26%;
+  background: radial-gradient(closest-side, rgb(255 157 107 / 0.11), transparent);
+  content: '';
+  pointer-events: none;
+  transition: opacity 400ms linear;
+}
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 260ms linear 160ms;
+}
+.night[data-live='true'] .still,
+.night[data-live='true'] .box::before {
+  opacity: 0;
+}
+
+/* Portada de noche: velo casi negro, lienzo 3D fijo y la página por encima. */
+.night {
+  position: relative;
+  isolation: isolate;
+}
+.veil,
+.scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.veil {
+  height: 100%;
+  background: #0b0410;
+  opacity: 0;
+  visibility: hidden;
+}
+.scene {
+  /* Altura de la pantalla con la barra del navegador oculta: al desplazar no cambia de tamaño. */
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+.night[data-live='true'] .scene {
+  opacity: 1;
+}
+.night .entry {
+  position: relative;
+  z-index: 1;
+}
+.skip {
+  position: fixed;
+  z-index: 2;
+  top: calc(12px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 231 226 / 0.18);
+  border-radius: 999px;
+  background: rgb(255 231 226 / 0.06);
+  color: var(--text);
+  font: 500 var(--t-s) / 1 var(--body);
+  cursor: pointer;
+  animation: skip-in 400ms linear 500ms both;
+}
+.skip:hover {
+  background: rgb(255 231 226 / 0.12);
+}
+.skip:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+@keyframes skip-in {
+  from {
+    opacity: 0;
+  }
 }
 .panel {
   display: grid;
