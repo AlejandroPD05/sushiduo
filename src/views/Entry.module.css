@@ -27,7 +27,7 @@
 .box::before {
   position: absolute;
   inset: -18% 0 -26%;
-  background: radial-gradient(closest-side, rgb(255 157 107 / 0.11), transparent);
+  background: radial-gradient(closest-side, rgb(255 179 64 / 0.1), transparent);
   content: '';
   pointer-events: none;
   transition: opacity 400ms linear;
@@ -60,7 +60,7 @@
 }
 .veil {
   height: 100%;
-  background: #0b0410;
+  background: #07110e;
   opacity: 0;
   visibility: hidden;
 }
@@ -84,16 +84,16 @@
   right: calc(12px + var(--safe-r));
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid rgb(255 231 226 / 0.18);
+  border: 1px solid rgb(244 236 216 / 0.18);
   border-radius: 999px;
-  background: rgb(255 231 226 / 0.06);
+  background: rgb(244 236 216 / 0.06);
   color: var(--text);
   font: 500 var(--t-s) / 1 var(--body);
   cursor: pointer;
   animation: skip-in 400ms linear 500ms both;
 }
 .skip:hover {
-  background: rgb(255 231 226 / 0.12);
+  background: rgb(244 236 216 / 0.12);
 }
 .skip:focus-visible {
   outline: 3px solid var(--text);
@@ -151,10 +151,10 @@
   align-items: center;
   gap: 16px;
   padding: 14px;
-  border: 2.5px solid var(--berenjena);
+  border: 2.5px solid var(--pino);
   border-radius: var(--r-m);
   background: var(--papel);
-  color: var(--berenjena);
+  color: var(--pino);
   font-size: var(--t-s);
 }
 .qr svg {

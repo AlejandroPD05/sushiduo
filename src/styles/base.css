@@ -13,13 +13,13 @@ html {
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scrollbar-color: var(--text-soft) transparent;
-  accent-color: var(--salmon-deep);
-  caret-color: var(--salmon-deep);
+  accent-color: var(--coral-deep);
+  caret-color: var(--coral-deep);
 }
 
 /* Primer instante de la entrada: casi negro. La propia entrada lo lleva a la noche de la portada. */
 :root[data-intro] {
-  background: #0b0410;
+  background: #07110e;
 }
 
 body {
@@ -35,7 +35,7 @@ body::before {
   inset: 0 0 auto;
   z-index: 30;
   height: var(--safe-t);
-  background: var(--berenjena);
+  background: var(--pino);
   pointer-events: none;
 }
 
@@ -49,8 +49,8 @@ main:focus {
 }
 
 ::selection {
-  background: var(--tamago);
-  color: var(--berenjena);
+  background: var(--farol);
+  color: var(--pino);
 }
 
 h1,
@@ -117,8 +117,8 @@ canvas {
   z-index: 50;
   padding: 10px 16px;
   border-radius: var(--r-s);
-  background: var(--tamago);
-  color: var(--berenjena);
+  background: var(--farol);
+  color: var(--pino);
   font-weight: 700;
   translate: 0 -200%;
 }

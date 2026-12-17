@@ -1,4 +1,5 @@
 import type { Counts, Seat, Winner } from '../../shared/types'
+import { ARROZ_UP, CORAL, FAROL, MENTA, PAPEL, PINO } from './palette'
 
 /**
  * Etiqueta de caja de cerillas de un encuentro. El dibujo sale del dato: hay
@@ -9,11 +10,10 @@ import type { Counts, Seat, Winner } from '../../shared/types'
 export const LABEL_W = 300
 export const LABEL_H = 237
 
-const INK = '#32113b'
-const PAPER = '#fff6ee'
-const TAMAGO = '#ffc22e'
-const GARI = '#ffd8d4'
-export const SEAT_INK: Record<Seat, string> = { a: '#ff5c36', b: '#0f5a48' }
+const INK = PINO
+const PAPER = PAPEL
+export const SEAT_INK: Record<Seat, string> = { a: CORAL, b: MENTA }
+export { ARROZ, PINO } from './palette'
 
 export interface Stroke {
   d: string
@@ -193,14 +193,14 @@ const COMPOSERS: Composer[] = [spiral, tiles, towers, matches]
 export function composeLabel(input: LabelInput): LabelArt {
   const { counts, winner, restaurant, names, date } = input
   const random = seeded(input.id)
-  const ground = winner === 'tie' ? TAMAGO : SEAT_INK[winner]
+  const ground = winner === 'tie' ? FAROL : SEAT_INK[winner]
   const onGround = winner === 'b' ? PAPER : INK
   const art: Area = { x: 24, y: 55, w: 252, h: 92 }
 
   const strokes: Stroke[] = [
     { d: rect(0, 0, LABEL_W, LABEL_H), fill: ground },
     { d: rect(8, 8, LABEL_W - 16, LABEL_H - 16, 7), stroke: onGround, width: 2.4 },
-    { d: rect(14, 45, LABEL_W - 28, 112), fill: random() < 0.6 ? PAPER : GARI },
+    { d: rect(14, 45, LABEL_W - 28, 112), fill: random() < 0.6 ? PAPER : ARROZ_UP },
     { d: rect(14, 45, LABEL_W - 28, 112), stroke: INK, width: 1.6 },
   ]
   COMPOSERS[Math.floor(random() * COMPOSERS.length)]!(strokes, counts, art, random)
@@ -220,7 +220,7 @@ export function composeLabel(input: LabelInput): LabelArt {
 /** Etiqueta de la casa: la que lleva la caja cuando aún no hay resultado. */
 export function brandLabel(): LabelArt {
   const strokes: Stroke[] = [
-    { d: rect(0, 0, LABEL_W, LABEL_H), fill: GARI },
+    { d: rect(0, 0, LABEL_W, LABEL_H), fill: ARROZ_UP },
     { d: rect(8, 8, LABEL_W - 16, LABEL_H - 16, 7), stroke: INK, width: 2.6 },
     { d: rect(14, 14, LABEL_W - 28, LABEL_H - 28, 4), stroke: INK, width: 1 },
     ...logoStrokes().map((stroke) => ({ ...stroke, x: 150 + (stroke.x ?? 0) * 1.5, y: 98 + (stroke.y ?? 0) * 1.5, scale: (stroke.scale ?? 1) * 1.5 })),

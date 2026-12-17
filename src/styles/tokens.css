@@ -1,36 +1,36 @@
-/* Tintas: las de una etiqueta litografiada, planas y pocas. */
 :root {
-  --gari: #ffc6c1;
-  --gari-deep: #ffaba6;
-  --berenjena: #32113b;
-  --berenjena-soft: #54305d;
-  --noche: #241029;
-  --noche-up: #3b1c43;
-  --papel: #fff6ee;
-  --papel-shade: #f6e2d6;
-  --tamago: #ffc22e;
-  --tamago-deep: #f0a911;
-  --salmon: #ff5c36;
-  --salmon-deep: #e0421c;
-  --nori: #0f5a48;
-  --nori-deep: #0a4436;
+  /* Tintas: una izakaya de noche. Pino casi negro, papel de arroz y la luz de un farolillo. */
+  --arroz: #f5f0e4;
+  --arroz-up: #fbf7ee;
+  --pino: #10201c;
+  --pino-soft: #2f4a42;
+  --noche: #10201c;
+  --noche-up: #1a2e29;
+  --papel: #fffcf5;
+  --papel-shade: #ece4d2;
+  --farol: #ffb340;
+  --farol-deep: #f0a01f;
+  --coral: #e85a35;
+  --coral-deep: #c9431f;
+  --menta: #0d7a63;
+  --menta-deep: #0a5f4d;
 
   /* Roles */
-  --ground: var(--gari);
-  --ground-up: #ffd8d4;
-  --text: var(--berenjena);
-  --text-soft: #6a3a66;
-  --line: rgb(50 17 59 / 0.2);
-  --focus: var(--berenjena);
+  --ground: var(--arroz);
+  --ground-up: var(--arroz-up);
+  --text: var(--pino);
+  --text-soft: #4a5f57;
+  --line: rgb(16 32 28 / 0.2);
+  --focus: var(--pino);
   --danger: #a3122a;
   color-scheme: light;
 
   /* Jugadores */
-  --a: var(--salmon);
-  --a-deep: var(--salmon-deep);
-  --on-a: var(--berenjena);
-  --b: var(--nori);
-  --b-deep: var(--nori-deep);
+  --a: var(--coral);
+  --a-deep: var(--coral-deep);
+  --on-a: var(--pino);
+  --b: var(--menta);
+  --b-deep: var(--menta-deep);
   --on-b: var(--papel);
 
   --display: 'Dela Gothic One', 'Arial Black', sans-serif;
@@ -63,10 +63,10 @@
 :root[data-night] {
   --ground: var(--noche);
   --ground-up: var(--noche-up);
-  --text: #ffe7e2;
-  --text-soft: #d9a9bd;
-  --line: rgb(255 231 226 / 0.2);
-  --focus: var(--tamago);
+  --text: #f4ecd8;
+  --text-soft: #a9bfb5;
+  --line: rgb(244 236 216 / 0.2);
+  --focus: var(--farol);
   --danger: #ff9c8f;
   color-scheme: dark;
 }

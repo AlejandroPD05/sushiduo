@@ -268,7 +268,8 @@ export class SushiStage {
   /** Tres ventanas de luz, como en el plató de Blender, horneadas en un mapa de entorno. */
   private buildLights() {
     const room = new Scene()
-    room.background = new Color(0.62, 0.53, 0.51)
+    // Relleno cálido y neutro, del papel de arroz: tiñe los reflejos de toda la caja.
+    room.background = new Color(0.62, 0.58, 0.5)
     const panel = (position: Vector3, width: number, height: number, color: string, power: number) => {
       const material = new MeshBasicMaterial({ color: new Color(color).multiplyScalar(power) })
       const mesh = new Mesh(new BoxGeometry(width, height, 0.1), material)
@@ -303,9 +304,9 @@ export class SushiStage {
     Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 })
     this.scene.add(sun)
 
-    // De noche la sombra es casi negra: la de color berenjena se veía más clara que el fondo.
+    // De noche la sombra es casi negra: la de color pino se veía más clara que el fondo.
     const night = this.options.night
-    const floor = new Mesh(new PlaneGeometry(60, 60), new ShadowMaterial({ color: night ? '#0a030d' : '#32113b', opacity: night ? 0.42 : 0.3 }))
+    const floor = new Mesh(new PlaneGeometry(60, 60), new ShadowMaterial({ color: night ? '#040a08' : '#10201c', opacity: night ? 0.42 : 0.3 }))
     floor.rotation.x = -Math.PI / 2
     floor.position.y = -0.25
     floor.receiveShadow = true
@@ -316,7 +317,7 @@ export class SushiStage {
       const pool = (this.pool = new Mesh(
         new PlaneGeometry(26, 26),
         new ShaderMaterial({
-          uniforms: { strength: { value: 1 }, tint: { value: new Color('#ff9d6b') } },
+          uniforms: { strength: { value: 1 }, tint: { value: new Color('#ffad5c') } },
           vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
           fragmentShader: `
             uniform float strength; uniform vec3 tint; varying vec2 vUv;

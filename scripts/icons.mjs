@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test'
 import { build } from 'esbuild'
 
 const { outputFiles } = await build({ entryPoints: ['src/art/compose.ts'], bundle: true, format: 'esm', write: false })
-const { BRAND, LABEL_H, LABEL_W, logoStrokes } = await import(
+const { ARROZ, BRAND, LABEL_H, LABEL_W, PINO, logoStrokes } = await import(
   `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`
 )
 
@@ -19,12 +19,11 @@ const paths = (strokes) =>
 const letters = (items) =>
   items.map((l) => `<text x="${l.x}" y="${l.y}" font-family="Dela" font-size="${l.size}" text-anchor="${l.anchor}" fill="${l.fill}">${l.text}</text>`).join('')
 
-const GARI = '#ffc6c1'
-const INK = '#32113b'
+const INK = PINO
 /** `inset` deja aire para el recorte circular de los iconos adaptables. */
 const icon = ({ inset = 0.86, frame = true, round = 0 } = {}) => `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
-    <rect x="-50" y="-50" width="100" height="100" rx="${round}" fill="${GARI}"/>
+    <rect x="-50" y="-50" width="100" height="100" rx="${round}" fill="${ARROZ}"/>
     ${frame ? `<rect x="-44" y="-44" width="88" height="88" rx="${Math.max(6, round - 5)}" fill="none" stroke="${INK}" stroke-width="2.6"/>` : ''}
     <g transform="translate(1 2) scale(${inset * 0.86})">${paths(logoStrokes())}</g>
   </svg>`
@@ -57,7 +56,7 @@ const links = []
 for (const [w, h, dpr] of SCREENS) {
   const file = `splash/${w}x${h}@${dpr}.png`
   const label = Math.min(w * 0.62, 340) * dpr
-  await shoot(sized(brand, label), w * dpr, h * dpr, `public/${file}`, GARI)
+  await shoot(sized(brand, label), w * dpr, h * dpr, `public/${file}`, ARROZ)
   links.push(`    <link rel="apple-touch-startup-image" media="(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${dpr}) and (orientation: portrait)" href="/${file}" />`)
 }
 await writeFile('art/splash-links.html', links.join('\n') + '\n')

@@ -2,6 +2,8 @@
  * La portada vive de noche, sea cual sea el tema del teléfono. `public/boot.js`
  * lo decide antes de pintar; esto lo mantiene al día desde React.
  */
+import { ARROZ, NOCHE } from '../art/palette'
+
 const ACCOUNT = 'sushiduo:cuenta'
 const SEEN = 'sushiduo:entrada'
 const root = document.documentElement
@@ -21,7 +23,7 @@ export const isNight = () => root.hasAttribute('data-night')
 export function setNight(on: boolean) {
   root.toggleAttribute('data-night', on)
   const dark = on || root.dataset.theme === 'dark'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#241029' : '#FFC6C1')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? NOCHE : ARROZ)
 }
 
 /**

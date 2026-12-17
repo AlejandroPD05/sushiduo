@@ -3,6 +3,7 @@ import { decideResult } from '../../shared/result'
 import { otherSeat, type Seat } from '../../shared/types'
 import { Avatar } from '../art/Avatar'
 import { BRAND } from '../art/compose'
+import { FAROL, PAPEL } from '../art/palette'
 import { useCouple } from '../data/context'
 import { bumps, duelActions, type DuelView } from '../data/duel'
 import { ApiError, messageOf } from '../firebase/api'
@@ -107,7 +108,7 @@ export function Arena({ view }: { view: DuelView }) {
             <Icon name="minus" />
           </button>
           {own ? (
-            <ClickSpark className={css.spark} sparkColor={['#fff6ee', '#ffc22e']} sparkCount={9} sparkSize={16} sparkRadius={46} duration={420} shape="streak">
+            <ClickSpark className={css.spark} sparkColor={[PAPEL, FAROL]} sparkCount={9} sparkSize={16} sparkRadius={46} duration={420} shape="streak">
               <AddButton name={person.name} onAdd={() => duelActions.tap(seat, 1)} />
             </ClickSpark>
           ) : (

@@ -2,19 +2,19 @@
 name: sushiDuo
 description: Una caja de cerillas que guarda sushi. Cada comida imprime su etiqueta.
 colors:
-  gari: "#ffc6c1"
-  gari-up: "#ffd8d4"
-  berenjena: "#32113b"
-  berenjena-soft: "#54305d"
-  noche: "#241029"
-  noche-up: "#3b1c43"
-  papel: "#fff6ee"
-  papel-shade: "#f6e2d6"
-  tamago: "#ffc22e"
-  tamago-deep: "#f0a911"
-  salmon: "#ff5c36"
-  nori: "#0f5a48"
-  text-soft: "#6a3a66"
+  arroz: "#f5f0e4"
+  arroz-up: "#fbf7ee"
+  pino: "#10201c"
+  pino-soft: "#2f4a42"
+  noche: "#10201c"
+  noche-up: "#1a2e29"
+  papel: "#fffcf5"
+  papel-shade: "#ece4d2"
+  farol: "#ffb340"
+  farol-deep: "#f0a01f"
+  coral: "#e85a35"
+  menta: "#0d7a63"
+  text-soft: "#4a5f57"
   danger: "#a3122a"
 typography:
   display:
@@ -32,20 +32,20 @@ rounded:
   lg: "22px"
 components:
   button-primary:
-    backgroundColor: "{colors.tamago}"
-    textColor: "{colors.berenjena}"
+    backgroundColor: "{colors.farol}"
+    textColor: "{colors.pino}"
     rounded: "{rounded.md}"
     padding: "12px 22px"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.tamago-deep}"
+    backgroundColor: "{colors.farol-deep}"
   button-ink:
-    backgroundColor: "{colors.berenjena}"
+    backgroundColor: "{colors.pino}"
     textColor: "{colors.papel}"
     rounded: "{rounded.md}"
   input:
     backgroundColor: "{colors.papel}"
-    textColor: "{colors.berenjena}"
+    textColor: "{colors.pino}"
     rounded: "{rounded.md}"
     height: "52px"
 ---
@@ -62,11 +62,14 @@ Los tokens viven en `src/styles/tokens.css`.
 
 ## Colors
 
-- **Gari** es el fondo. **Berenjena** es la tinta de todo el texto y los contornos. **Tamago** es la acción principal y la cabeza de la cerilla ganadora.
-- **Salmón** es siempre la primera persona (`seat a`) y **nori** siempre la segunda (`seat b`), gane quien gane y en el teléfono que sea.
-- Sobre salmón, texto berenjena. Sobre nori, texto papel.
-- El tema oscuro cambia el fondo a **noche**. Papel, jugadores y tamago no cambian: los datos siempre van impresos sobre papel.
-- Salmón y papel no llegan a 3:1 entre sí: cualquier marca de color lleva contorno, posición o etiqueta además del tono.
+Una izakaya de noche: pino casi negro, papel de arroz y la luz ámbar de un farolillo.
+
+- **Arroz** es el fondo de día. **Pino** es la tinta de todo el texto y los contornos. **Farol** es la acción principal y la cabeza de la cerilla ganadora.
+- **Coral** es siempre la primera persona (`seat a`) y **menta** siempre la segunda (`seat b`), gane quien gane y en el teléfono que sea.
+- Sobre coral, texto pino. Sobre menta, texto papel.
+- El tema oscuro y la portada cambian el fondo a **noche** (el mismo pino). Papel, jugadores y farol no cambian: los datos siempre van impresos sobre papel.
+- Coral y menta tienen casi la misma luminosidad: se distinguen por el tono, y cualquier marca de color lleva contorno, posición o etiqueta además del color.
+- Lo que se dibuja en código (SVG, canvas, iconos, 3D) toma las tintas de `src/art/palette.ts`.
 
 ## Typography
 
@@ -84,7 +87,7 @@ La interfaz es plana: sin sombras ni degradados. La única profundidad es la de 
 
 ## Shapes
 
-Contorno de 2 a 2,5 px en berenjena y esquinas de 8, 14 o 22 px. Dos palos con la punta de color son, a la vez, palillos, cerillas y pareja: aparecen en el logotipo, el icono de Duelo, la gráfica y la celebración.
+Contorno de 2 a 2,5 px en pino y esquinas de 8, 14 o 22 px. Dos palos con la punta de color son, a la vez, palillos, cerillas y pareja: aparecen en el logotipo, el icono de Duelo, la gráfica y la celebración.
 
 ## Components
 

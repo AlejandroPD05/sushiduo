@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'wouter'
 import type { Competition } from '../../shared/types'
+import { FAROL, PINO } from '../art/palette'
 import { useCouple } from '../data/context'
 import { justClosed } from '../data/duel'
 import { mealLabel, seatNames } from '../data/mealLabel'
@@ -66,7 +67,7 @@ export function Result({ id, competition }: { id: string; competition: Competiti
       <div className={css.sparks} aria-hidden>
         {winner !== 'tie' &&
           Array.from({ length: SPARKS }, (_, i) => (
-            <i key={i} data-spark style={{ '--tip': i % 2 ? '#ffc22e' : '#32113b' } as React.CSSProperties} />
+            <i key={i} data-spark style={{ '--tip': i % 2 ? FAROL : PINO } as React.CSSProperties} />
           ))}
       </div>
       <div className={css.resultPanel}>

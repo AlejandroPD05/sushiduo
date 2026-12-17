@@ -185,11 +185,11 @@ MAT = {
     "filling": material("Filling", vcol=True, rough=0.35, coat=0.5, coat_rough=0.2, sss=0.2),
     "wasabi": material("Wasabi", vcol=True, rough=0.82, sss=0.2),
     "leaf": material("Leaf", color="#2f8f4e", rough=0.4, coat=0.35, double=True),
-    "sleeve": material("Sleeve", color="#FFC22E", rough=0.62, coat=0.12, coat_rough=0.4),
-    "drawer": material("Drawer", color="#3A1742", rough=0.55, coat=0.2, coat_rough=0.35),
-    "drawerIn": material("DrawerInside", color="#FFB9B4", rough=0.7),
-    "strike": material("Strike", color="#4a2230", rough=0.95),
-    "label": material("Label", color="#ffd8d4", rough=0.6, coat=0.1),
+    "sleeve": material("Sleeve", color="#FFB340", rough=0.62, coat=0.12, coat_rough=0.4),
+    "drawer": material("Drawer", color="#1D3B33", rough=0.55, coat=0.2, coat_rough=0.35),
+    "drawerIn": material("DrawerInside", color="#EFE4CC", rough=0.7),
+    "strike": material("Strike", color="#3a2a1c", rough=0.95),
+    "label": material("Label", color="#fbf7ee", rough=0.6, coat=0.1),
 }
 
 
@@ -767,7 +767,7 @@ scene.view_settings.exposure = 0.0
 world = bpy.data.worlds.new("W")
 scene.world = world
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = (1.0, 0.86, 0.83, 1)
+world.node_tree.nodes["Background"].inputs[0].default_value = (1.0, 0.94, 0.84, 1)
 world.node_tree.nodes["Background"].inputs[1].default_value = 0.55
 
 

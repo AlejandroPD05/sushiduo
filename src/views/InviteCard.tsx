@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { renderSVG } from 'uqr'
 import type { Space } from '../../shared/types'
+import { PAPEL, PINO } from '../art/palette'
 import { inviteExpiry, inviteUrl, spaced } from '../data/invite'
 import { call, messageOf } from '../firebase/api'
 import { useNow } from '../lib/hooks'
@@ -16,7 +17,7 @@ export function InviteCard({ invite }: { invite: Space['invite'] }) {
   const [error, setError] = useState<string | null>(null)
   const code = invite && inviteExpiry(invite) > now ? invite.code : null
   const url = code ? inviteUrl(code) : ''
-  const qr = useMemo(() => (url ? renderSVG(url, { border: 1, whiteColor: '#fff6ee', blackColor: '#32113b' }) : ''), [url])
+  const qr = useMemo(() => (url ? renderSVG(url, { border: 1, whiteColor: PAPEL, blackColor: PINO }) : ''), [url])
 
   async function renew() {
     setBusy(true)

@@ -4,7 +4,7 @@
   display: inline-block;
   width: 13px;
   height: 13px;
-  border: 2px solid var(--berenjena);
+  border: 2px solid var(--pino);
   border-radius: 50%;
 }
 .block i[data-seat='a'],
@@ -148,10 +148,10 @@
 /* Los datos van siempre impresos sobre papel, también en oscuro. */
 .sheet {
   padding: 14px;
-  border: 2.5px solid var(--berenjena);
+  border: 2.5px solid var(--pino);
   border-radius: var(--r-m);
   background: var(--papel);
-  color: var(--berenjena);
+  color: var(--pino);
 }
 .readout {
   display: flex;
@@ -172,12 +172,12 @@
   cursor: crosshair;
 }
 .chart text {
-  fill: var(--berenjena);
+  fill: var(--pino);
   font-size: 13px;
   font-weight: 500;
 }
 .sheet :focus-visible {
-  outline-color: var(--berenjena);
+  outline-color: var(--pino);
 }
 .chartGhost {
   height: 220px;
@@ -187,7 +187,7 @@
 .wins {
   display: flex;
   overflow: hidden;
-  border: 2.5px solid var(--berenjena);
+  border: 2.5px solid var(--pino);
   border-radius: var(--r-l);
 }
 .wins > div {
@@ -248,7 +248,7 @@
   inset: 50% 0 auto;
   height: 2px;
   margin-top: -1px;
-  background: var(--berenjena);
+  background: var(--pino);
 }
 .matches a {
   position: relative;
@@ -261,7 +261,7 @@
   outline-offset: -3px;
 }
 .matches a[data-picked='true'] {
-  background: rgb(50 17 59 / 0.1);
+  background: rgb(16 32 28 / 0.1);
 }
 .matches a i[data-seat] {
   position: relative;
@@ -284,9 +284,9 @@
   left: 50%;
   width: 18px;
   height: 22px;
-  border: 1.5px solid var(--berenjena);
+  border: 1.5px solid var(--pino);
   border-radius: 9px;
-  background: var(--tamago);
+  background: var(--farol);
   translate: -50%;
 }
 .matches a i[data-seat='a']::after {
@@ -315,7 +315,7 @@
 }
 .compare tbody th,
 .compare tbody td {
-  border-top: 2px solid rgb(50 17 59 / 0.14);
+  border-top: 2px solid rgb(16 32 28 / 0.14);
 }
 .compare tbody th {
   text-align: left;
@@ -349,7 +349,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  border: 2.5px solid var(--berenjena);
+  border: 2.5px solid var(--pino);
   border-radius: var(--r-l);
 }
 .pair > div {

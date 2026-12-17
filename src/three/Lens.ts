@@ -34,7 +34,7 @@ const fragmentShader = /* glsl */ `
   uniform float glow;
   varying vec2 vUv;
 
-  // Ruido de gradiente entrelazado: rota las muestras y quita bandas en el morado oscuro.
+  // Ruido de gradiente entrelazado: rota las muestras y quita bandas en el verde casi negro.
   float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 
   void main() {

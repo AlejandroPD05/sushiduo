@@ -180,17 +180,22 @@
 .mine .add {
   width: 100%;
   min-height: 84px;
-  border-color: var(--berenjena);
-  background: var(--tamago);
-  color: var(--berenjena);
+  border-color: var(--pino);
+  background: var(--farol);
+  color: var(--pino);
   font: 400 2.25rem/1 var(--display);
 }
 .mine .add:active:not(:disabled) {
   scale: 0.98;
-  background: var(--tamago-deep);
+  background: var(--farol-deep);
 }
-.arena :focus-visible {
-  outline-color: var(--tamago);
+/* El anillo toma la tinta de cada campo: el farol apenas se distingue sobre coral o menta. */
+.mine :focus-visible {
+  outline-color: var(--mine-fg);
+}
+.rival :focus-visible,
+.bar :focus-visible {
+  outline-color: var(--rival-fg);
 }
 .mine .add:focus-visible {
   outline-color: currentColor;
@@ -314,7 +319,7 @@
     gap: 18px;
     padding: 4px 6px 4px 16px;
     border-radius: var(--r-m);
-    background: var(--berenjena);
+    background: var(--pino);
   }
 }
 /* Móvil tumbado: poca altura, así que todo se encoge menos los botones. */
@@ -360,7 +365,7 @@
     background: color-mix(in srgb, currentColor 14%, transparent);
   }
   .mine .add:hover:not(:disabled) {
-    background: var(--tamago-deep);
+    background: var(--farol-deep);
   }
   .rival .add:hover:not(:disabled) {
     background: color-mix(in srgb, var(--rival-fg) 86%, var(--rival-bg));
@@ -433,8 +438,8 @@
   color: var(--on-b);
 }
 .result[data-winner='tie'] {
-  background: var(--tamago);
-  color: var(--berenjena);
+  background: var(--farol);
+  color: var(--pino);
 }
 .result :focus-visible {
   outline-color: currentColor;

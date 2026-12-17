@@ -209,7 +209,7 @@ export function useEntry(refs: EntryParts) {
         master
           .to(veil, { autoAlpha: 0, duration: 1.5, ease: 'sine.inOut' }, 0.05)
           .to(wordmark, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'power3.inOut' }, 0.15)
-          .fromTo(wordmark, { textShadow: '3px 0 #ff5c36, -3px 0 #ffc22e' }, { textShadow: '0px 0 rgba(255,92,54,0), 0px 0 rgba(255,194,46,0)', duration: 0.6, ease: 'expo.out' }, 0.3)
+          .fromTo(wordmark, { textShadow: '3px 0 #ff7a59, -3px 0 #ffb340' }, { textShadow: '0px 0 rgba(255,122,89,0), 0px 0 rgba(255,179,64,0)', duration: 0.6, ease: 'expo.out' }, 0.3)
         if (instance) {
           instance.prepareIntro(heroRect())
           setLive(true)

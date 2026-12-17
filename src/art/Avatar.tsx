@@ -1,12 +1,10 @@
 import { memo, type ReactNode } from 'react'
 import type { AvatarId } from '../../shared/types'
 
-const INK = '#32113b'
-const PAPER = '#fff6ee'
-const SALMON = '#ff5c36'
-const TAMAGO = '#ffc22e'
-const NORI = '#0f5a48'
-const GARI = '#ffc6c1'
+import { ARROZ, CORAL, FAROL, MENTA, PAPEL, PINO } from './palette'
+
+const INK = PINO
+const PAPER = PAPEL
 
 export const AVATAR_NAMES: Record<AvatarId, string> = {
   nigiri: 'Nigiri de salmón',
@@ -31,44 +29,44 @@ const key = { stroke: INK, strokeWidth: 2.2, strokeLinejoin: 'round', strokeLine
 
 const DRAWINGS: Record<AvatarId, { ground: string; art: ReactNode }> = {
   nigiri: {
-    ground: TAMAGO,
+    ground: FAROL,
     art: (
       <>
         <path d="M14 36h36v8a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7z" fill={PAPER} {...key} />
-        <path d="M9 34C11 20 22 15 33 15s20 5 22 18c.6 4-4 5-7 3-9-5-22-5-32 1-3 1.8-7.6.6-7-3z" fill={SALMON} {...key} />
+        <path d="M9 34C11 20 22 15 33 15s20 5 22 18c.6 4-4 5-7 3-9-5-22-5-32 1-3 1.8-7.6.6-7-3z" fill={CORAL} {...key} />
         <path d="M20 21c2 3 2 6 0 10M30 17.500c2 4 2 8 0 12M41 18.500c2 3.5 2 7 .5 11" fill="none" stroke={PAPER} strokeWidth="2.4" strokeLinecap="round" />
         <Face y={42} />
       </>
     ),
   },
   maki: {
-    ground: GARI,
+    ground: ARROZ,
     art: (
       <>
-        <circle cx="32" cy="32" r="21" fill={NORI} {...key} />
+        <circle cx="32" cy="32" r="21" fill={MENTA} {...key} />
         <circle cx="32" cy="32" r="15.5" fill={PAPER} />
-        <path d="M32 18.500l5 4-2 5.500h-6l-2-5.500z" fill={SALMON} {...key} strokeWidth="1.8" />
+        <path d="M32 18.500l5 4-2 5.500h-6l-2-5.500z" fill={CORAL} {...key} strokeWidth="1.8" />
         <Face y={35} gap={6} />
       </>
     ),
   },
   ebi: {
-    ground: NORI,
+    ground: MENTA,
     art: (
       <>
-        <path d="M44 12c5-2 9 0 10 4-4 0-6 2-7 5M47 17c5 0 8 3 7 8-3-2-6-2-9 0" fill={SALMON} {...key} />
+        <path d="M44 12c5-2 9 0 10 4-4 0-6 2-7 5M47 17c5 0 8 3 7 8-3-2-6-2-9 0" fill={CORAL} {...key} />
         <path d="M46 20C36 10 18 13 13 27c-4 12 3 25 17 25 6 0 9-5 6-9-3-3-8-1-11-4-4-4-1-10 5-11 7-1 11 2 14 0 4-2 4-5 2-8z" fill={PAPER} {...key} />
-        <path d="M25 17.500l3 9M17 24l8 6M14 35l9-1M18 46l6-7" stroke={SALMON} strokeWidth="3" strokeLinecap="round" />
+        <path d="M25 17.500l3 9M17 24l8 6M14 35l9-1M18 46l6-7" stroke={CORAL} strokeWidth="3" strokeLinecap="round" />
         <circle cx="29" cy="46" r="1.9" fill={INK} />
       </>
     ),
   },
   tamago: {
-    ground: SALMON,
+    ground: CORAL,
     art: (
       <>
         <path d="M15 38h34v7a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6z" fill={PAPER} {...key} />
-        <rect x="11" y="18" width="42" height="21" rx="7" fill={TAMAGO} {...key} />
+        <rect x="11" y="18" width="42" height="21" rx="7" fill={FAROL} {...key} />
         <path d="M27 17.500h10V51H27z" fill={INK} />
         <g fill={INK}>
           <circle cx="20" cy="29" r="2" />
@@ -79,22 +77,22 @@ const DRAWINGS: Record<AvatarId, { ground: string; art: ReactNode }> = {
     ),
   },
   onigiri: {
-    ground: SALMON,
+    ground: CORAL,
     art: (
       <>
         <path d="M32 11c5 0 8 3 11 8l10 18c4 7 0 14-8 14H19c-8 0-12-7-8-14l10-18c3-5 6-8 11-8z" fill={PAPER} {...key} />
-        <path d="M22 40h20v11H22z" fill={NORI} {...key} />
+        <path d="M22 40h20v11H22z" fill={MENTA} {...key} />
         <Face y={30} gap={6.5} />
       </>
     ),
   },
   ikura: {
-    ground: GARI,
+    ground: ARROZ,
     art: (
       <>
         {[[21, 22], [32, 18], [43, 22], [26, 27], [38, 27]].map(([cx, cy]) => (
           <g key={`${cx}`}>
-            <circle cx={cx} cy={cy} r="7" fill={SALMON} {...key} />
+            <circle cx={cx} cy={cy} r="7" fill={CORAL} {...key} />
             <circle cx={cx! - 2} cy={cy! - 2} r="1.7" fill={PAPER} />
           </g>
         ))}
@@ -104,22 +102,22 @@ const DRAWINGS: Record<AvatarId, { ground: string; art: ReactNode }> = {
     ),
   },
   temaki: {
-    ground: TAMAGO,
+    ground: FAROL,
     art: (
       <>
-        <path d="M22 25l-3-13M30 22l1-12" stroke={NORI} strokeWidth="5" strokeLinecap="round" />
-        <path d="M37 12l9-1 3 12-10 5z" fill={SALMON} {...key} />
+        <path d="M22 25l-3-13M30 22l1-12" stroke={MENTA} strokeWidth="5" strokeLinecap="round" />
+        <path d="M37 12l9-1 3 12-10 5z" fill={CORAL} {...key} />
         <ellipse cx="32" cy="26" rx="17" ry="7" fill={PAPER} {...key} />
-        <path d="M14 26c6 5 30 5 36 0L34 55c-1 1.8-3 1.8-4 0z" fill={NORI} {...key} />
+        <path d="M14 26c6 5 30 5 36 0L34 55c-1 1.8-3 1.8-4 0z" fill={MENTA} {...key} />
         <Face y={36} gap={5.5} ink={PAPER} />
       </>
     ),
   },
   tako: {
-    ground: NORI,
+    ground: MENTA,
     art: (
       <>
-        <path d="M14 30c0-12 8-19 18-19s18 7 18 19c0 6-1 8 2 12 2 3 0 6-3 6-4 0-5-4-7-4s-2 8-6 8-3-7-4-7-1 7-5 7-3-8-5-8-4 4-7 4-5-3-3-6c3-4 2-6 2-12z" fill={SALMON} {...key} />
+        <path d="M14 30c0-12 8-19 18-19s18 7 18 19c0 6-1 8 2 12 2 3 0 6-3 6-4 0-5-4-7-4s-2 8-6 8-3-7-4-7-1 7-5 7-3-8-5-8-4 4-7 4-5-3-3-6c3-4 2-6 2-12z" fill={CORAL} {...key} />
         <path d="M22 18c2-2 4-3 7-3" stroke={PAPER} strokeWidth="2.6" strokeLinecap="round" fill="none" />
         <Face y={31} gap={8} />
       </>

@@ -1,5 +1,5 @@
 // Se ejecuta antes del primer fotograma. Quien no tiene cuenta abierta en este
-// teléfono llega a la portada, que es de noche: así no hay un destello rosa antes.
+// teléfono llega a la portada, que es de noche: así no hay un destello claro antes.
 // La entrada animada solo se marca la primera vez de cada sesión.
 ;(function () {
   var root = document.documentElement

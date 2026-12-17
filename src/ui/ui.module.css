@@ -1,13 +1,13 @@
 .button {
-  --bg: var(--tamago);
-  --fg: var(--berenjena);
+  --bg: var(--farol);
+  --fg: var(--pino);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 52px;
   padding: 12px 22px;
-  border: 2px solid var(--berenjena);
+  border: 2px solid var(--pino);
   border-radius: var(--r-m);
   background: var(--bg);
   color: var(--fg);
@@ -25,7 +25,8 @@
 .button:disabled {
   cursor: not-allowed;
   background: color-mix(in oklab, var(--bg) 45%, var(--ground));
-  border-color: color-mix(in oklab, var(--berenjena) 45%, var(--ground));
+  /* Con la tinta del texto: de noche el pino desaparece sobre el fondo, que es el mismo pino. */
+  border-color: color-mix(in oklab, var(--text) 45%, var(--ground));
 }
 .button[aria-busy='true'] {
   cursor: progress;
@@ -39,8 +40,14 @@
   border-color: currentColor;
 }
 .ink {
-  --bg: var(--berenjena);
+  --bg: var(--pino);
   --fg: var(--papel);
+}
+/* De noche el fondo ya es pino: el botón sube un tono y se perfila con la línea. */
+:global(:root[data-theme='dark']) .ink,
+:global(:root[data-night]) .ink {
+  --bg: var(--noche-up);
+  border-color: var(--line);
 }
 .text {
   min-height: 44px;
@@ -58,13 +65,13 @@
 }
 @media (hover: hover) {
   .button:hover:not(:disabled) {
-    --bg: var(--tamago-deep);
+    --bg: var(--farol-deep);
   }
   .quiet:hover:not(:disabled) {
     --bg: var(--ground-up);
   }
   .ink:hover:not(:disabled) {
-    --bg: var(--berenjena-soft);
+    --bg: var(--pino-soft);
   }
   .text:hover:not(:disabled) {
     background: none;
@@ -84,19 +91,19 @@
   width: 100%;
   min-height: 52px;
   padding: 12px 14px;
-  border: 2px solid var(--berenjena);
+  border: 2px solid var(--pino);
   border-radius: var(--r-m);
   background: var(--papel);
-  color: var(--berenjena);
+  color: var(--pino);
   font-size: 1.0625rem;
   font-weight: 500;
 }
 .input::placeholder {
-  color: #7d5a7c;
+  color: #5d7068;
   opacity: 1;
 }
 .input:focus-visible {
-  outline: 3px solid var(--tamago);
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 .input[aria-invalid='true'] {
@@ -164,13 +171,13 @@
   max-height: calc(100dvh - 32px - var(--safe-t) - var(--safe-b));
   padding: 0;
   overflow: auto;
-  border: 2.5px solid var(--berenjena);
+  border: 2.5px solid var(--pino);
   border-radius: var(--r-l);
   background: var(--papel);
-  color: var(--berenjena);
+  color: var(--pino);
 }
 .dialog::backdrop {
-  background: rgb(36 16 41 / 0.66);
+  background: rgb(16 32 28 / 0.66);
 }
 .dialog[open] {
   animation: rise var(--base) var(--ease-out);
@@ -218,7 +225,7 @@
   padding: 10px 16px;
   border: 2px solid var(--papel);
   border-radius: var(--r-m);
-  background: var(--berenjena);
+  background: var(--pino);
   color: var(--papel);
   font-size: var(--t-s);
   font-weight: 700;
@@ -230,8 +237,8 @@
   padding: 6px 12px;
   border: 0;
   border-radius: var(--r-s);
-  background: var(--tamago);
-  color: var(--berenjena);
+  background: var(--farol);
+  color: var(--pino);
   font-weight: 900;
 }
 .toast .toastClose {
@@ -316,11 +323,11 @@
   transition: translate var(--base) var(--ease-out);
 }
 .switch input:checked {
-  background: var(--tamago);
-  border-color: var(--berenjena);
+  background: var(--farol);
+  border-color: var(--pino);
 }
 .switch input:checked::after {
-  background: var(--berenjena);
+  background: var(--pino);
   translate: 22px 0;
 }
 .switch input:focus-visible {

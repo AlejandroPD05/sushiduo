@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { SEATS, type Counts, type Seat } from '../../shared/types'
 import app from '../app.module.css'
 import { SEAT_INK } from '../art/compose'
+import { PAPEL, PINO } from '../art/palette'
 import { useCouple } from '../data/context'
 import { useOps } from '../data/history'
 import { buildTimeline, type Step } from '../data/timeline'
@@ -112,7 +113,7 @@ function StepChart({ steps, names }: { steps: Step[]; names: Record<Seat, string
       >
         {ticks.map((n) => (
           <g key={n}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(n)} y2={y(n)} stroke="#32113b" strokeOpacity={n ? 0.16 : 0.6} />
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(n)} y2={y(n)} stroke={PINO} strokeOpacity={n ? 0.16 : 0.6} />
             <text x={PAD.left - 8} y={y(n) + 5} textAnchor="end">
               {n}
             </text>
@@ -124,12 +125,12 @@ function StepChart({ steps, names }: { steps: Step[]; names: Record<Seat, string
         <text x={W - PAD.right} y={H - 5} textAnchor="end">
           {formatTime(end)}
         </text>
-        <line x1={x(step.at)} x2={x(step.at)} y1={PAD.top} y2={H - PAD.bottom} stroke="#32113b" strokeWidth={1.5} />
+        <line x1={x(step.at)} x2={x(step.at)} y1={PAD.top} y2={H - PAD.bottom} stroke={PINO} strokeWidth={1.5} />
         {SEATS.map((seat) => (
           <path key={seat} d={line(seat)} fill="none" stroke={SEAT_INK[seat]} strokeWidth={3.5} strokeLinejoin="round" />
         ))}
         {SEATS.map((seat) => (
-          <circle key={seat} cx={x(step.at)} cy={y(step.counts[seat])} r={7} fill={SEAT_INK[seat]} stroke="#fff6ee" strokeWidth={2.5} />
+          <circle key={seat} cx={x(step.at)} cy={y(step.counts[seat])} r={7} fill={SEAT_INK[seat]} stroke={PAPEL} strokeWidth={2.5} />
         ))}
       </svg>
     </div>
